@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year 2027 - A Special Surprise</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: #fff;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+:root {
+  --gold: #d8b56a;
+  --lightgold: #f5dfaa;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 700px;
+  padding: 35px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  background: linear-gradient(145deg,#211a0d,#090909);
+  box-shadow: 0 15px 50px #000;
+}
+
+h1, h2 {
+  color: var(--lightgold);
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(40px, 9vw, 70px);
+}
+
+h2 {
+  font-size: 35px;
+}
+
+p {
+  line-height: 1.8;
+  color: #e5dccb;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+button {
+  background: linear-gradient(135deg,#f5dfaa,#a77c32);
+  color: #111;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+}
+
+input {
+  padding: 14px;
+  border: 1px solid var(--gold);
+  background: #111;
+  color: white;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.letter {
+  background: #f4ead3;
+  color: #2b2112;
+  padding: 25px;
+  text-align: left;
+  line-height: 1.9;
+  border-radius: 5px;
+  white-space: pre-line;
+}
+
+#countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.timebox {
+  border: 1px solid var(--gold);
+  padding: 15px;
+  min-width: 70px;
+}
+
+.timebox strong {
+  display: block;
+  font-size: 28px;
+  color: var(--lightgold);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+#puzzle {
+  width: min(300px,90%);
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 5px;
+}
+
+.tile {
+  aspect-ratio: 1;
+  font-size: 25px;
+  margin: 0;
+  border-radius: 7px;
+}
+
+.tile.empty {
+  visibility: hidden;
+}
+
+#musicBtn {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 5;
+}
+
+@media(max-width:450px) {
+  .gallery img {
+    height: 110px;
+  }
+  .panel {
+    padding: 25px 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" src="music.mp3" loop></audio>
+
+<button id="musicBtn" class="hidden" onclick="toggleMusic()">
+♫ Play Music
+</button>
+
+<!-- WELCOME SCREEN -->
+<section id="welcome">
+<div class="panel">
+
+<p class="gold">A LITTLE SURPRISE • 2027</p>
+
+<h1>For <span class="gold">Crush</span></h1>
+
+<p>
+Some words are better shared gently.
+<br>
+A special message for someone special.
+</p>
+
+<button onclick="go('lock')">
+Open Your Surprise ✨
+</button>
+
+</div>
+</section>
+
+<!-- PASSWORD SCREEN -->
+<section id="lock" class="hidden">
+<div class="panel">
+
+<h2>One Tiny Secret 🔐</h2>
+
+<p>Enter your secret password</p>
+
+<input
+id="password"
+type="password"
+placeholder="Enter password"
+>
+
+<br>
+
+<button onclick="unlock()">
+Unlock ❤️
+</button>
+
+<p id="error"></p>
+
+</div>
+</section>
+
+<!-- NEW YEAR SCREEN -->
+<section id="home" class="hidden">
+<div class="panel">
+
+<p class="gold">A NEW BEGINNING</p>
+
+<h1>Happy New Year</h1>
+
+<h1 class="gold">2027 ✨</h1>
+
+<p>
+May this year bring happiness,
+peace and beautiful moments.
+</p>
+
+<h2>Countdown</h2>
+
+<div id="countdown">
+<div class="timebox">
+<strong id="days">0</strong>
+Days
+</div>
+
+<div class="timebox">
+<strong id="hours">0</strong>
+Hours
+</div>
+
+<div class="timebox">
+<strong id="minutes">0</strong>
+Minutes
+</div>
+
+<div class="timebox">
+<strong id="seconds">0</strong>
+Seconds
+</div>
+</div>
+
+<button onclick="go('letter')">
+Read My Message ❤️
+</button>
+
+</div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter" class="hidden">
+<div class="panel">
+
+<h2>A Sincere Message ❤️</h2>
+
+<div class="letter">
+Assalam-o-Alaikum!
+
+Umeed karta hoon aap khairiyat se hongi. 🙂
+
+Main sirf itna kehna chahta hoon ke kal jo misunderstanding hui thi, main use clear karna chahta hoon.
+
+Mera maqsad aapko hurt karna ya aap par kisi bhi qisam ka shak karna bilkul nahi tha. Mere sawal ka jo bhi matlab tha, aapne kal bohat achhe aur asaan alfaz mein clear kar diya tha.
+
+Jo baatein aapko buri lagin, unke liye main sincerely sorry kehta hoon. 😞 Aapne meri baaton ko lekar jo samjha, mera hargiz woh matlab nahi tha. Lekin phir bhi agar meri kisi baat se aapka dil dukha hai to I'm really sorry.
+
+Main nahi chahta ke hamare darmiyan koi misunderstanding rahe. Umeed hai aap meri baat samjhein gi. 🙂
+</div>
+
+<p class="gold">With respect and best wishes.</p>
+
+<button onclick="go('gallery')">
+Next Surprise ✨
+</button>
+
+</div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="gallery" class="hidden">
+<div class="panel">
+
+<h2>Beautiful Memories</h2>
+
+<div class="gallery">
+
+<img src="photo1.jpg" alt="Memory 1">
+
+<img src="photo2.jpg" alt="Memory 2">
+
+<img src="photo3.jpg" alt="Memory 3">
+
+</div>
+
+<p>
+Every picture tells a beautiful story.
+</p>
+
+<button onclick="go('puzzleSection')">
+Play Puzzle Game 🧩
+</button>
+
+</div>
+</section>
+
+<!-- PUZZLE GAME -->
+<section id="puzzleSection" class="hidden">
+<div class="panel">
+
+<h2>Golden Puzzle 🧩</h2>
+
+<p>
+Arrange the numbers from 1 to 8.
+Tap a tile next to the empty space.
+</p>
+
+<div id="puzzle"></div>
+
+<p id="puzzleStatus">
+Good luck!
+</p>
+
+<button onclick="shufflePuzzle()">
+Shuffle Puzzle
+</button>
+
+<button id="nextButton"
+class="hidden"
+onclick="go('final')">
+Final Surprise ✨
+</button>
+
+</div>
+</section>
+
+<!-- FINAL SCREEN -->
+<section id="final" class="hidden">
+<div class="panel">
+
+<p class="gold">A FRESH BEGINNING</p>
+
+<h1>2027 ✨</h1>
+
+<h2>Happy New Year, Crush!</h2>
+
+<p>
+I hope your new year is filled with
+peace, happiness and countless smiles.
+</p>
+
+<button onclick="fireworks()">
+Celebrate 🎆
+</button>
+
+</div>
+</section>
+
+<script>
+
+// =============================
+// CUSTOMIZE YOUR WEBSITE HERE
+// =============================
+
+const SECRET_CODE = "CRUSH2027";
+
+const PERSON_NAME = "پسندیدہ شخص";
+
+// =============================
+// SCREEN NAVIGATION
+// =============================
+
+function go(id) {
+
+document.querySelectorAll("section")
+.forEach(s => s.classList.add("hidden"));
+
+document.getElementById(id)
+.classList.remove("hidden");
+
+window.scrollTo(0,0);
+
+if(id === "home") {
+document.getElementById("musicBtn")
+.classList.remove("hidden");
+}
+
+}
+
+// =============================
+// PASSWORD
+// =============================
+
+function unlock() {
+
+let entered = document
+.getElementById("password").value;
+
+if(entered.toUpperCase() === SECRET_CODE) {
+
+go("home");
+
+} else {
+
+document.getElementById("error")
+.innerText = "Wrong password! Try again.";
+
+}
+
+}
+
+// =============================
+// MUSIC
+// =============================
+
+function toggleMusic() {
+
+let music = document.getElementById("music");
+let btn = document.getElementById("musicBtn");
+
+if(music.paused) {
+
+music.play();
+btn.innerText = "♫ Pause Music";
+
+} else {
+
+music.pause();
+btn.innerText = "♫ Play Music";
+
+}
+
+}
+
+// =============================
+// COUNTDOWN
+// =============================
+
+const target = new Date(
+"2027-01-01T00:00:00+05:00"
+).getTime();
+
+function updateCountdown() {
+
+let now = Date.now();
+let distance = Math.max(0,target-now);
+
+document.getElementById("days").innerText =
+Math.floor(distance / 86400000);
+
+document.getElementById("hours").innerText =
+Math.floor(distance / 3600000) % 24;
+
+document.getElementById("minutes").innerText =
+Math.floor(distance / 60000) % 60;
+
+document.getElementById("seconds").innerText =
+Math.floor(distance / 1000) % 60;
+
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// =============================
+// PUZZLE GAME
+// =============================
+
+let tiles = [1,2,3,4,5,6,7,8,0];
+let moves = 0;
+let solved = false;
+
+function adjacent(a,b) {
+
+return Math.abs(Math.floor(a/3)-Math.floor(b/3)) +
+Math.abs(a%3-b%3) === 1;
+
+}
+
+function renderPuzzle() {
+
+let board = document.getElementById("puzzle");
+
+board.innerHTML = "";
+
+tiles.forEach((n,i) => {
+
+let button = document.createElement("button");
+
+button.className =
+"tile" + (n === 0 ? " empty" : "");
+
+button.innerText = n || "";
+
+button.disabled = n === 0 || solved;
+
+button.onclick = () => moveTile(i);
+
+board.appendChild(button);
+
+});
+
+}
+
+function moveTile(i) {
+
+let empty = tiles.indexOf(0);
+
+if(!adjacent(i,empty) || solved) return;
+
+[tiles[i],tiles[empty]] =
+[tiles[empty],tiles[i]];
+
+moves++;
+
+checkPuzzle();
+
+}
+
+function checkPuzzle() {
+
+renderPuzzle();
+
+if(tiles.every((n,i) => n === (i+1)%9)) {
+
+solved = true;
+
+document.getElementById("puzzleStatus")
+.innerText = "Puzzle completed! Well done ❤️";
+
+document.getElementById("nextButton")
+.classList.remove("hidden");
+
+} else {
+
+document.getElementById("puzzleStatus")
+.innerText = "Moves: " + moves;
+
+}
+
+}
+
+function shufflePuzzle() {
+
+tiles = [1,2,3,4,5,6,7,8,0];
+
+let empty = 8;
+let previous = -1;
+
+for(let k=0;k<100;k++) {
+
+let choices = tiles
+.map((_,i)=>i)
+.filter(i=>adjacent(i,empty) && i!==previous);
+
+let pick = choices[
+Math.floor(Math.random()*choices.length)
+];
+
+[tiles[empty],tiles[pick]] =
+[tiles[pick],tiles[empty]];
+
+previous = empty;
+empty = pick;
+
+}
+
+moves = 0;
+solved = false;
+
+document.getElementById("nextButton")
+.classList.add("hidden");
+
+document.getElementById("puzzleStatus")
+.innerText = "Good luck!";
+
+renderPuzzle();
+
+}
+
+shufflePuzzle();
+
+// =============================
+// GOLDEN FIREWORKS
+// =============================
+
+function fireworks() {
+
+for(let i=0;i<8;i++) {
+
+setTimeout(()=> {
+
+let fire = document.createElement("div");
+
+fire.innerText = "✨ 🎆 ✨";
+
+fire.style.position = "fixed";
+fire.style.left = Math.random()*80 + "%";
+fire.style.top = Math.random()*70 + "%";
+fire.style.fontSize = "35px";
+fire.style.zIndex = "10";
+
+document.body.appendChild(fire);
+
+setTimeout(()=>fire.remove(),1500);
+
+},i*250);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
